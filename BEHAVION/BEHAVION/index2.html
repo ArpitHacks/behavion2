@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BEHAVION | Behavioural Risk Detection with Ethical Support</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="logo-circle">B</div>
+      <div class="logo-text">
+        <span class="logo-title">BEHAVION</span>
+        <span class="logo-sub">Privacy-Preserving Edge-AI</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#problem">Problem</a>
+      <a href="#framework">Framework</a>
+      <a href="#signals">Signals & Privacy</a>
+      <a href="#architecture">Architecture</a>
+      <a href="index1.html">Live Demo</a>
+      <a href="#team">Team</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+    
+      <h1>BEHAVION</h1>
+      <p class="hero-subtitle">
+        Behavioural Risk Detection with <span class="accent">Ethical Support</span> – 
+        a privacy-first edge-AI framework that flags sustained deviations in mental wellbeing 
+        without sending raw data to the cloud.
+      </p>
+      <div class="hero-actions">
+        <a href="index1.html" class="btn primary">Try Risk Shift Demo</a>
+        <a href="#problem" class="btn ghost">View Concept</a>
+      </div>
+      <div class="hero-meta">
+        <span>Edge-native monitoring</span>
+        <span>Baseline-relative detection</span>
+        <span>Human-in-the-loop care</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="neuro-card">
+        <h3>Local Behaviour Engine</h3>
+        <p>Analysing on-device signals over a 7-day rolling window.</p>
+        <div class="signal-list">
+          <div class="signal-item">
+            <span>Sleep variability</span>
+            <span class="chip">↑ 32%</span>
+          </div>
+          <div class="signal-item">
+            <span>Screen time</span>
+            <span class="chip warn">↑ 48%</span>
+          </div>
+          <div class="signal-item">
+            <span>Physical activity</span>
+            <span class="chip">↓ 21%</span>
+          </div>
+          <div class="signal-item">
+            <span>Typing rhythm</span>
+            <span class="chip">Irregular</span>
+          </div>
+        </div>
+        <div class="risk-bar">
+          <span>Baseline Risk</span>
+          <div class="bar">
+            <div class="bar-fill"></div>
+          </div>
+          <span class="risk-score">Edge risk score: 1.72</span>
+        </div>
+        <p class="neuro-note">Raw behavioural data never leaves the device.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section id="problem" class="section">
+    <div class="section-header">
+      <h2>The Global Mental Health Crisis</h2>
+      <p>
+        Over 1 billion people live with mental health conditions, yet detection remains delayed, 
+        cloud privacy is fragile, and ethical escalation pathways are often missing.
+      </p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Key Challenges</h3>
+        <ul class="bullet-list">
+          <li>Over 1B individuals impacted globally.</li>
+          <li>Delayed detection of behavioural risk patterns.</li>
+          <li>Privacy concerns with cloud-based AI systems.</li>
+          <li>Limited pathways for early, ethical intervention.</li>
+        </ul>
+        <p class="source-text">
+          Sources: WHO • Global Burden of Disease • Our World in Data[file:1]
+        </p>
+      </div>
+      <div class="card">
+        <h3>Understanding Mental States</h3>
+        <div class="pill-list">
+          <div class="pill">
+            <span class="pill-title">Stress</span>
+            <span class="pill-text">Short-term pressure response to external demands.</span>
+          </div>
+          <div class="pill">
+            <span class="pill-title">Anxiety</span>
+            <span class="pill-text">Persistent worry and apprehension about the future.</span>
+          </div>
+          <div class="pill">
+            <span class="pill-title">Depression</span>
+            <span class="pill-text">Sustained low mood, energy, and loss of interest.</span>
+          </div>
+          <div class="pill">
+            <span class="pill-title">Mixed States</span>
+            <span class="pill-text">Overlapping fluctuations across conditions.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Gap & Objectives -->
+  <section id="research" class="section">
+    <div class="section-header">
+      <h2>Research Gap & Objectives</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Current Limitations</h3>
+        <ul class="bullet-list">
+          <li>Heavy reliance on self-reported symptoms.</li>
+          <li>Centralised storage introduces privacy and breach risks.[file:1][web:7]</li>
+          <li>AI tools rarely include ethical escalation pathways.[web:8][web:11]</li>
+          <li>Absence of personalised behavioural baselines.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Our Objectives</h3>
+        <ul class="bullet-list">
+          <li>Edge-native behavioural monitoring without cloud dependency.</li>
+          <li>Baseline-relative anomaly detection per individual.</li>
+          <li>Privacy-preserving architecture by design.</li>
+          <li>Ethical referral pathways to licensed professionals.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework Section -->
+  <section id="framework" class="section section-alt">
+    <div class="section-header">
+      <h2>BEHAVION Framework</h2>
+      <p>
+        A modular edge-AI pipeline that learns each user’s behavioural baseline and flags only 
+        sustained deviations that may warrant professional evaluation.[file:1][web:3]
+      </p>
+    </div>
+    <div class="framework-flow">
+      <div class="flow-step">
+        <span class="flow-index">01</span>
+        <h3>Baseline Learning</h3>
+        <p>Days 1–14: learn personal behavioural norms across sleep, activity, screen use, and rhythm.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-index">02</span>
+        <h3>Feature Extraction</h3>
+        <p>Derive key signals like variability, circadian drift, and typing irregularities on-device.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-index">03</span>
+        <h3>Time-Series Deviation</h3>
+        <p>Use a rolling 7-day window to detect sustained shifts from baseline rather than single spikes.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-index">04</span>
+        <h3>Adaptive Threshold</h3>
+        <p>Dynamically adapt sensitivity per user to reduce false positives in real-world behaviour.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-index">05</span>
+        <h3>Ethical Support</h3>
+        <p>Route risk events into an ethical, human-in-the-loop support pathway instead of self-diagnosis.</p>
+      </div>
+    </div>
+    <p class="disclaimer">
+      BEHAVION does <strong>not</strong> diagnose mental illness – it highlights behavioural changes that may warrant 
+      evaluation by licensed professionals.[file:1]
+    </p>
+  </section>
+
+  <!-- Data Signals & Privacy -->
+  <section id="signals" class="section">
+    <div class="section-header">
+      <h2>Data Signals & Privacy Protection</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Behavioural Signals (On-Device)</h3>
+        <ul class="bullet-list">
+          <li>Sleep pattern variability.</li>
+          <li>Physical activity changes.</li>
+          <li>Screen-time shifts.</li>
+          <li>App usage diversity.</li>
+          <li>Typing rhythm variability.</li>
+          <li>Circadian rhythm drift.</li>
+          <li>Optional speech tempo analysis.</li>
+          <li>Self-reported mood check-ins.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Privacy Guarantees</h3>
+        <ul class="bullet-list">
+          <li>No message content access.</li>
+          <li>No GPS or location tracking.</li>
+          <li>No media collection (photos, videos).</li>
+          <li>Explicit, revocable opt-in consent.</li>
+          <li>All processing occurs locally on-device.</li>
+        </ul>
+        <p class="source-text">
+          Inspired by privacy-first mental health apps and zero-knowledge principles.[file:1][web:4][web:7]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="architecture" class="section section-alt">
+    <div class="section-header">
+      <h2>Edge-First System Architecture</h2>
+      <p>Raw behavioural data never leaves the device – only a minimal, encrypted risk score is transmitted.[file:1][web:3]</p>
+    </div>
+    <div class="grid-4">
+      <div class="card small">
+        <h3>01 • Local Feature Extraction</h3>
+        <p>Behavioural patterns are analysed directly on-device using lightweight edge models.</p>
+      </div>
+      <div class="card small">
+        <h3>02 • Hybrid AI Model</h3>
+        <p>Statistical baselines combined with ML-based time-series anomaly detection.</p>
+      </div>
+      <div class="card small">
+        <h3>03 • Encrypted Risk Score</h3>
+        <p>Only anonymised risk scores and trend metadata are sent via end-to-end encryption.</p>
+      </div>
+      <div class="card small">
+        <h3>04 • User Dashboard</h3>
+        <p>Transparent, explainable analytics for users and clinicians to review.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monitoring Strategy -->
+  <section id="monitoring" class="section">
+    <div class="section-header">
+      <h2>Monitoring Strategy & Timeline</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-step">
+        <h3>Baseline • Days 1–14</h3>
+        <p>Learn stable behavioural patterns and personalise thresholds.[file:1]</p>
+      </div>
+      <div class="timeline-step">
+        <h3>Analysis • Rolling 7 Days</h3>
+        <p>Continuously compute deviations from baseline across signals.</p>
+      </div>
+      <div class="timeline-step">
+        <h3>Escalation • 3–5 Days</h3>
+        <p>Trigger support only after sustained deviation for 3–5 consecutive days.</p>
+      </div>
+      <div class="timeline-step">
+        <h3>Support</h3>
+        <p>Activate ethical support pathway if risk crosses adaptive thresholds.</p>
+      </div>
+    </div>
+    <p class="disclaimer">
+      This strategy reduces false positives while enabling timely intervention for genuine behavioural shifts.[file:1][web:3]
+    </p>
+  </section>
+
+  <!-- Ethical Support Pathway -->
+  <section id="ethics" class="section section-alt">
+    <div class="section-header">
+      <h2>Ethical Support Pathway</h2>
+    </div>
+    <div class="ethics-grid">
+      <div class="ethics-step">
+        <span class="ethics-index">1</span>
+        <h3>Detection</h3>
+        <p>System flags sustained deviation from baseline across multiple signals.</p>
+      </div>
+      <div class="ethics-step">
+        <span class="ethics-index">2</span>
+        <h3>Awareness</h3>
+        <p>User receives a private, contextual notification and can review trends.</p>
+      </div>
+      <div class="ethics-step">
+        <span class="ethics-index">3</span>
+        <h3>Screening</h3>
+        <p>Optional, validated self-assessment (e.g., PHQ-9, GAD-7) is offered.[web:5][web:6]</p>
+      </div>
+      <div class="ethics-step">
+        <span class="ethics-index">4</span>
+        <h3>Referral</h3>
+        <p>Connection to licensed clinicians via verified clinical partners.</p>
+      </div>
+      <div class="ethics-step">
+        <span class="ethics-index">5</span>
+        <h3>Monitoring</h3>
+        <p>Continued tracking, with human-in-the-loop oversight and risk de-escalation when stable.[file:1][web:8]</p>
+      </div>
+    </div>
+    <p class="disclaimer">
+      BEHAVION never replaces clinicians; it augments them with privacy-preserving, explainable behavioural insights.[file:1][web:11]
+    </p>
+  </section>
+
+  <!-- Innovation & IEEE Alignment -->
+  <section id="innovation" class="section">
+    <div class="section-header">
+      <h2>Innovation & IEEE Alignment</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Core Innovations</h3>
+        <ul class="bullet-list">
+          <li>Passive behavioural monitoring without constant user input.[file:1][web:6]</li>
+          <li>Privacy-first edge AI architecture for mental health.[file:1][web:3]</li>
+          <li>Explainable analytics with baseline transparency.</li>
+          <li>Hybrid AI + statistical validation of deviations.</li>
+          <li>Integrated ethical referral pathways and human oversight.[file:1][web:8][web:11]</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>IEEE Domains</h3>
+        <ul class="bullet-list">
+          <li>Trustworthy AI.</li>
+          <li>Edge Computing.</li>
+          <li>Digital Health Systems.</li>
+          <li>Privacy-Preserving Intelligence.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo -->
+  <section id="demo" class="section section-alt">
+    <div class="section-header">
+      <h2>Interactive Risk Shift Demo</h2>
+      <p>Simulate 7 days of behaviour to see how baseline-relative risk evolves on-device.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="card demo-input">
+        <h3>Set 7-Day Behaviour</h3>
+        <p>Adjust sliders to represent how much your last 7 days changed vs your baseline.</p>
+        <label>
+          Sleep variability (% change)
+          <input type="range" min="-50" max="100" value="10" id="sleepSlider">
+          <span class="slider-value" id="sleepValue">10%</span>
+        </label>
+        <label>
+          Screen time (% change)
+          <input type="range" min="-50" max="150" value="20" id="screenSlider">
+          <span class="slider-value" id="screenValue">20%</span>
+        </label>
+        <label>
+          Physical activity (% change)
+          <input type="range" min="-80" max="50" value="-10" id="activitySlider">
+          <span class="slider-value" id="activityValue">-10%</span>
+        </label>
+        <label>
+          Mood check-ins (1–5)
+          <input type="range" min="1" max="5" value="3" id="moodSlider">
+          <span class="slider-value" id="moodValue">3</span>
+        </label>
+        <button class="btn primary" id="computeRisk">Compute Edge Risk</button>
+      </div>
+      <div class="card demo-output">
+        <h3>On-Device Risk Summary</h3>
+        <p class="demo-note">This is a demo visualisation of how BEHAVION’s local engine could respond.</p>
+        <div class="risk-meter">
+          <div class="risk-meter-labels">
+            <span>Low</span>
+            <span>Moderate</span>
+            <span>High</span>
+          </div>
+          <div class="risk-meter-bar">
+            <div class="risk-meter-fill" id="riskFill"></div>
+          </div>
+          <p class="risk-meter-score">Risk score: <span id="riskScore">0.32</span></p>
+          <p class="risk-meter-text" id="riskText">
+            Behaviour within typical range. No escalation needed.
+          </p>
+        </div>
+        <div class="demo-ethics">
+          <h4>Ethical Response</h4>
+          <ul id="ethicsList">
+            <li>Explainable summary of which signals drifted.</li>
+            <li>No raw data leaves the device, only the score.</li>
+            <li>Escalation triggers only on sustained high risk.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="section">
+    <div class="section-header">
+      <h2>Team HACKAHOLICS</h2>
+      <p>Engineering privacy-preserving, human-centred mental health technology.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <h3>Aryan</h3>
+        
+      </div>
+      <div class="team-card">
+        <h3>Chirag</h3>
+        
+      </div>
+      <div class="team-card">
+        <h3>Mateen</h3>
+       
+      </div>
+      <div class="team-card">
+        <h3>Umang</h3>
+        
+      </div>
+      <div class="team-card">
+        <h3>Arpit</h3>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>BEHAVION • Behavioural Risk Detection with Ethical Support • 2026</p>  
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

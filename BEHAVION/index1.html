@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEHAVION | AI Analysis & Remedies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-blue: #2563eb; --deep-black: #000000; --pure-white: #ffffff; }
+        body { background-color: var(--deep-black); color: var(--pure-white); font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass-blue { background: rgba(37, 99, 235, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(37, 99, 235, 0.2); }
+        .hero-glow { background: radial-gradient(circle at center, rgba(37, 99, 235, 0.1) 0%, transparent 70%); }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md py-4 px-8 flex justify-between items-center border-b border-blue-900/30">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                <i class="fas fa-brain text-white text-sm"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tighter text-white uppercase">BEHAVION</span>
+        </div>
+        <button onclick="openScanner()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-white hover:text-blue-600 transition duration-300">
+            Start Analysis
+        </button>
+    </nav>
+
+    <div id="scannerModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4 bg-black/95">
+        <div class="bg-black border border-blue-600 p-8 rounded-[2rem] max-w-xl w-full shadow-[0_0_60px_rgba(37,99,235,0.2)] max-h-[90vh] overflow-y-auto">
+            
+            <div id="scannerUI">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-xl font-bold text-white tracking-widest uppercase">Local Feature Extraction </h3>
+                    <button onclick="closeScanner()" class="text-blue-500 hover:text-white"><i class="fas fa-times"></i></button>
+                </div>
+                
+                <div class="space-y-8">
+                    <p class="text-xs text-slate-400">Analysing behavioural patterns directly on your device to ensure raw data never leaves.</p>
+                    
+                    <div>
+                        <label class="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-4">Mood & Stress Check-in</label>
+                        <input type="range" id="moodSlider" min="1" max="10" value="5" class="w-full h-1 bg-blue-900 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-[10px] mt-2 text-slate-500">
+                            <span>Ohh STRESS</span>
+                            <span>Happy happy happyyy...</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-2">Daily Screen Time Variability </label>
+                        <select id="screenTime" class="w-full bg-black border border-blue-900 rounded-lg p-3 text-sm text-white focus:border-blue-500 outline-none">
+                            <option value="2">Normal Baseline</option>
+                            <option value="5">Moderate Increase ( +2-3 hrs )</option>
+                            <option value="9">Sustained Increase ( +5+ hrs )</option>
+                        </select>
+                    </div>
+
+                    <button onclick="runEdgeAnalysis()" class="w-full bg-blue-600 py-4 rounded-xl font-bold text-white hover:bg-white hover:text-blue-600 transition">
+                        ANALYSE & RECOMMEND REMEDIES
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultUI" class="hidden space-y-6">
+                <div class="text-center">
+                    <div id="resultIcon" class="text-5xl mb-4"></div>
+                    <h4 id="resultTitle" class="text-2xl font-black tracking-tight"></h4>
+                    <p id="resultDesc" class="text-sm text-slate-400 mt-2 italic"></p>
+                </div>
+
+                <div class="bg-blue-900/10 border border-blue-900/30 p-6 rounded-2xl">
+                    <h5 class="text-blue-400 text-[10px] font-bold uppercase tracking-widest mb-4">Recommended Remedies</h5>
+                    <ul id="remedyList" class="space-y-3 text-sm text-slate-200">
+                        </ul>
+                </div>
+
+                <div class="pt-4 flex flex-col gap-3">
+                    <button id="referBtn" class="hidden w-full bg-blue-600 py-4 rounded-xl font-black text-xs uppercase tracking-[0.2em]">Contact Licensed Clinician </button>
+                    <button onclick="closeScanner()" class="w-full border border-blue-900 py-3 rounded-xl text-xs font-bold text-blue-500 hover:bg-blue-900/20 uppercase tracking-widest">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="hero-glow pt-48 pb-32 px-6 text-center">
+        <h1 class="text-6xl md:text-8xl font-black tracking-tighter text-white mb-6">
+            BEHAVION <span class="text-blue-600">AI</span>
+        </h1>
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+            Privacy-preserving early detection of behavioural risk patterns with human-in-the-loop ethical support.
+        </p>
+        <div class="pt-10">
+            <button onclick="openScanner()" class="bg-blue-600 text-white px-10 py-4 rounded-full font-black tracking-widest hover:bg-white hover:text-blue-600 transition">
+                BEGIN ANALYSIS
+            </button>
+        </div>
+    </header>
+
+    <script>
+        function openScanner() {
+            document.getElementById('scannerModal').classList.remove('hidden');
+        }
+        function closeScanner() {
+            document.getElementById('scannerModal').classList.add('hidden');
+            document.getElementById('scannerUI').classList.remove('hidden');
+            document.getElementById('resultUI').classList.add('hidden');
+        }
+
+        function runEdgeAnalysis() {
+            const mood = parseInt(document.getElementById('moodSlider').value); // 1 (Stressed) to 10 (Calm)
+            const screen = parseInt(document.getElementById('screenTime').value);
+            
+            // Score Calculation (Higher = Higher Risk)
+            // 11-mood flips it so 10 is stressed, 1 is calm
+            const totalScore = (11 - mood) + screen;
+
+            document.getElementById('scannerUI').classList.add('hidden');
+            const resultUI = document.getElementById('resultUI');
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const desc = document.getElementById('resultDesc');
+            const remedyList = document.getElementById('remedyList');
+            const referBtn = document.getElementById('referBtn');
+
+            resultUI.classList.remove('hidden');
+            remedyList.innerHTML = ""; // Clear old remedies
+
+            if (totalScore >= 15) {
+                // High Risk / Sustained Deviation [cite: 87, 105]
+                icon.innerHTML = "⚠️";
+                title.innerText = "DEVIATION DETECTED";
+                title.className = "text-2xl font-black text-red-600";
+                desc.innerText = "The system identifies changes warranting professional evaluation[cite: 58].";
+                
+                addRemedies([
+                    "Contact a licensed psychiatrist via our verified clinical partnerships.",
+                    "Immediate Action: Practice '4-7-8' deep breathing to regulate your nervous system.",
+                    "Limit digital usage to essential communication only for the next 24 hours.",
+                    "Reach out to a trusted emergency contact or support line."
+                ]);
+                referBtn.classList.remove('hidden');
+
+            } else if (totalScore >= 9) {
+                // Moderate Risk / Baseline Fluctuation [cite: 30]
+                icon.innerHTML = "⚖️";
+                title.innerText = "BASELINE FLUCTUATION";
+                title.className = "text-2xl font-black text-yellow-500";
+                desc.innerText = "Temporary patterns of pressure detected. Ongoing monitoring active[cite: 92].";
+                
+                addRemedies([
+                    "Establish a strict 'Digital Sunset' 1 hour before sleep to normalize circadian rhythms[cite: 67].",
+                    "Engage in 20 minutes of moderate physical activity to lower cortisol levels[cite: 63].",
+                    "Utilize a mood-tracking journal to identify specific stress triggers.",
+                    "Try a 10-minute guided mindfulness meditation session."
+                ]);
+                referBtn.classList.add('hidden');
+
+            } else {
+                // Low Risk / Stable 
+                icon.innerHTML = "✅";
+                title.innerText = "BASELINE STABLE";
+                title.className = "text-2xl font-black text-blue-600";
+                desc.innerText = "Behavioural signals are aligned with your established personal norms.";
+                
+                addRemedies([
+                    "Maintain your current sleep and activity schedule to protect your baseline.",
+                    "Preventive: Practice gratitude journaling once a day.",
+                    "Stay socially connected to maintain emotional resilience.",
+                    "Keep notifications for non-essential apps turned off."
+                ]);
+                referBtn.classList.add('hidden');
+            }
+        }
+
+        function addRemedies(remedies) {
+            const list = document.getElementById('remedyList');
+            remedies.forEach(text => {
+                const li = document.createElement('li');
+                li.className = "flex gap-3 items-start";
+                li.innerHTML = `<i class="fas fa-arrow-right text-blue-600 mt-1 text-xs"></i> <span>${text}</span>`;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
